@@ -1,0 +1,13 @@
+# Data set files (Too large for Git)
+*.csv
+data/
+train.csv
+
+# Python Cache
+__pycache__/
+*.pyc
+
+# System or IDE configs
+.ipynb_checkpoints/
+.vscode/
+.idea/

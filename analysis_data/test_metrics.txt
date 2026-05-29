@@ -1,0 +1,14 @@
+=== Test Dataset Performance Metrics ===
+Average inference latency per heartbeat: 0.0302 ms
+
+Classification Report:
+              precision    recall  f1-score   support
+
+     Class 0     0.9947    0.9768    0.9857     12866
+     Class 1     0.7313    0.9480    0.8257       712
+     Class 2     0.9838    0.9863    0.9851      2840
+     Class 3     0.9930    0.9966    0.9948      3582
+
+    accuracy                         0.9807     20000
+   macro avg     0.9257    0.9769    0.9478     20000
+weighted avg     0.9835    0.9807    0.9815     20000
