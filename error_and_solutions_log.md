@@ -82,4 +82,23 @@ fatal: unable to auto-detect email address (got 'Ryan@...')
 ### 3. 防范与规范 (以后不再犯)
 在新机器或沙箱环境上初始化本地仓库时，应当将**配置 Git 局部 identity** 作为初始化流程的标配步骤，置于 `git commit` 之前执行。
 
+---
+
+## 记录 4：测试远程 SSH 连通性被拒 (git@github.com: Permission denied (publickey))
+
+### 1. 问题描述
+在执行 SSH 连接测试 `ssh -T git@github.com` 时，系统终端返回：
+```
+git@github.com: Permission denied (publickey).
+```
+这表明本地计算机的 SSH Agent 中没有加载对应的 GitHub 私钥，或者本地生成的公钥未在 GitHub 账号 `mpagierunayo-coder` 的后台中绑定，从而导致基于 SSH 的 Git 推送通道受阻。
+
+### 2. 解决方案
+* **协议平滑降级 (SSH -> HTTPS)**：放弃复杂的 SSH 密钥配对，将远程仓库地址由 SSH 格式（`git@github.com:mpagierunayo-coder/ML_ECG_Experiment.git`）改用为 HTTPS 格式（`https://github.com/mpagierunayo-coder/ML_ECG_Experiment.git`）。
+* **利用凭据管理器**：在 Windows 系统下，Git 默认集成了 GitHub Credential Manager。使用 HTTPS 协议推送时，会直接拉起浏览器的 GitHub 安全授权弹窗，用户一键确认即可完成推送凭证绑定，完美绕过了 SSH 密钥缺失的硬伤。
+
+### 3. 防范与规范 (以后不再犯)
+1. **多协议备用意识**：在自动化脚本或开发方案设计中，需同时备有 SSH 与 HTTPS 两套远端协议。当 SSH 公钥失效时，快速切换为 HTTPS 链接配合凭据管理器进行授权提交。
+
+
 
