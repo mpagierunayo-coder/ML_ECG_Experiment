@@ -55,3 +55,31 @@ UserWarning: Glyph 35266 (\N{CJK UNIFIED IDEOGRAPH-89C2}) missing from font(s) D
 1. **多指标勾稽校验**：在撰写实验报告和论文时，所有的分类指标（Precision, Recall, F1, Accuracy, AUC等）必须基于最终的混淆矩阵进行多轮二次公式核对，杜绝出现逻辑对不上的数据硬伤。
 2. **自动化脚本导出**：推荐直接在 Python 代码中通过 `sklearn.metrics.classification_report(output_dict=True)` 导出原始 json/csv 文件并自动画表，避免手写或复制残留导致的舍入误差。
 
+---
+
+## 记录 3：Git 首次 Commit 时提示作者身份未配置 (Author Identity Unknown)
+
+### 1. 问题描述
+在执行本地 Git 仓库首次提交时，遇到了如下致命报错：
+```
+Author identity unknown
+*** Please tell me who you are.
+Run
+  git config --global user.email "you@example.com"
+  git config --global user.name "Your Name"
+fatal: unable to auto-detect email address (got 'Ryan@...')
+```
+由于当前系统环境没有全局配置 Git 提交者的用户名和邮箱，导致 Git 无法记录提交元数据，提交失败。
+
+### 2. 解决方案
+* **本级项目局部配置**：为了防止污染用户可能存在的全局 Git 环境变量，选择在当前仓库（Repository）局部级别设置身份信息：
+  ```bash
+  git config user.name "mpagierunayo-coder"
+  git config user.email "mpagierunayo-coder@users.noreply.github.com"
+  ```
+* **重新提交**：身份配置完成后，再次运行 `git commit`，顺利完成了首次代码和图片资产的打包提交。
+
+### 3. 防范与规范 (以后不再犯)
+在新机器或沙箱环境上初始化本地仓库时，应当将**配置 Git 局部 identity** 作为初始化流程的标配步骤，置于 `git commit` 之前执行。
+
+
